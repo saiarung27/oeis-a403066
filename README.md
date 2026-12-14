@@ -98,7 +98,9 @@ python3 docs/render_proof.py Proof.pdf
 
 This is a public AI-assisted research note offered for review. James Baker supplied the sequence, program and empirical recurrence in [A403066](https://oeis.org/A403066) ([revision history](https://oeis.org/history?seq=A403066)). The present proof was developed independently. **Priority is uncleared.** Pages 333–335 of [O’Keeffe (1991)](https://doi.org/10.1021/cm00014a025) were unavailable for comparison. The [related 2H entry](https://oeis.org/A008264) cites that paper. A citation for another stacking does not establish what the paper says about 6H.
 
-Human review should compare the definition of `bond`, `isHex` and `distanceIs` with the OEIS model, reproduce the proof checks and verify the attribution. The [OEIS guidance on AI-assisted proofs](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) favors a minimal update preserving the existing observation with an accessible proof link and formal verification. The submitter must understand the result and write any OEIS comment personally. No submission has been made.
+Human review should compare the definition of `bond`, `isHex` and `distanceIs` with the OEIS model, reproduce the proof checks and verify the attribution. The [OEIS guidance on AI-assisted proofs](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) favors a minimal update preserving the existing observation with an accessible proof link and formal verification. The submitter must understand the result and write any OEIS comment personally.
+
+**OEIS submission, December 14, 2026.** [Revision 6](https://oeis.org/history/view?seq=A403066&v=6) added the Zenodo citation to the draft Links section. In [revision 7](https://oeis.org/history/view?seq=A403066&v=7), the change was submitted for editorial review with status `proposed`. The original recurrence, data and authorship are unchanged. See the [submitted reference](docs/OEIS-Reference.md).
 
 ## Relation to established theory
 

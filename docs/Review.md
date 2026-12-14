@@ -15,7 +15,7 @@ The [original transcript](../audit/verified.txt) is retained as historical evide
 
 ## Live OEIS history check
 
-I read the live [A403066 revision history](https://oeis.org/history?seq=A403066) in the browser on December 14, 2026, US Eastern time. It showed all five revisions. Revision 5, by Michael De Vlieger at December 7, 2026, 09:50:06 EST, changed the status from reviewed to approved. Revision 2, by James Baker on December 1, introduced the empirical recurrence and graph program. No additional entry revision or proof link was visible. The formula still read “Empirical” with the bound `n >= 15`.
+I read the live [A403066 revision history](https://oeis.org/history?seq=A403066) in the browser on December 14, 2026, US Eastern time. Before the citation was submitted, the history showed five revisions. Revision 5, by Michael De Vlieger at December 7, 2026, 09:50:06 EST, changed the status from reviewed to approved. Revision 2, by James Baker on December 1, introduced the empirical recurrence and graph program. No additional entry revision or proof link was visible. The formula still read “Empirical” with the bound `n >= 15`.
 
 The page footer said “Last modified December 14 08:15 EST 2026.” That footer describes the OEIS site. It is not the date of an entry revision. Thus the review's statement that this entry was edited today is not supported by the visible revision trail.
 
@@ -23,4 +23,6 @@ Direct retrieval of the history and 4H b-file returned HTTP 403 in this environm
 
 ## Remaining limits
 
-The full O'Keeffe 1991 paper remains unavailable for comparison. Priority is uncleared. Publication of this repository does not certify originality or OEIS acceptance. The [Zenodo archive](https://doi.org/10.5281/zenodo.25194452) was published on December 14, 2026 after GitHub sign-in. It preserves source commit `885dd175dca0520fff5eeb1855d13e4cc3de3258` with the proof and guide. No OEIS update has been submitted. Its login is separately pending approval for read-only GitHub profile and email access.
+The full O'Keeffe 1991 paper remains unavailable for comparison. Priority is uncleared. Publication of this repository does not certify originality or OEIS acceptance. The [Zenodo archive](https://doi.org/10.5281/zenodo.25194452) was published on December 14, 2026. It preserves source commit `885dd175dca0520fff5eeb1855d13e4cc3de3258` with the proof and guide.
+
+On December 14, 2026, [revision 6](https://oeis.org/history/view?seq=A403066&v=6) added only the Zenodo citation to the draft. In [revision 7](https://oeis.org/history/view?seq=A403066&v=7) the status changed to `proposed`, awaiting editorial review. No comment, formula, program or sequence term changed.
