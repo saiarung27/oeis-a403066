@@ -23,4 +23,4 @@ Direct retrieval of the history and 4H b-file returned HTTP 403 in this environm
 
 ## Remaining limits
 
-The full O'Keeffe 1991 paper remains unavailable for comparison. Priority is uncleared. Publication of this repository does not certify originality or OEIS acceptance. No OEIS update has been submitted. The Zenodo archive is separately pending authorization for the additional GitHub permissions requested by its sign-in flow.
+The full O'Keeffe 1991 paper remains unavailable for comparison. Priority is uncleared. Publication of this repository does not certify originality or OEIS acceptance. The [Zenodo archive](https://doi.org/10.5281/zenodo.25194452) was published on December 14, 2026 after GitHub sign-in. It preserves source commit `885dd175dca0520fff5eeb1855d13e4cc3de3258` with the proof and guide. No OEIS update has been submitted. Its login is separately pending approval for read-only GitHub profile and email access.

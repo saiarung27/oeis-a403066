@@ -2,6 +2,8 @@
 
 **Independent proof for review · [OEIS A403066](https://oeis.org/A403066) · Lean 4.19.0**
 
+**Archived research note.** [Version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25194452), published December 14, 2026 under CC BY 4.0, contains the four-page proof, illustrated guide and the complete source at commit `885dd175dca0520fff5eeb1855d13e4cc3de3258`. It includes AI-assistance disclosure and makes no priority or peer-review claim. [Citation metadata](CITATION.cff) is provided for reuse.
+
 Pick an atom in a hexagonal layer of the ideal ABCACB stack. Count each atom once, according to the fewest bonds needed to reach it. The answer seven bonds away is **127**. The proof below explains the pattern for every distance and why the empirical recurrence starts at 15.
 
 [![Verify proof](https://github.com/saiarung27/oeis-a403066/actions/workflows/verify.yml/badge.svg)](https://github.com/saiarung27/oeis-a403066/actions/workflows/verify.yml)

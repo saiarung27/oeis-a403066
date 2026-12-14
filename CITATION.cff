@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: Please cite the archived research note when referring to this proof.
+title: Coordination shells in the 6H diamond-type net (OEIS A403066)
+type: software
+authors:
+  - family-names: Gunuganti
+    given-names: Sai Arun
+version: 1.0.0
+date-released: '2026-12-14'
+doi: 10.5281/zenodo.25194452
+url: https://github.com/saiarung27/oeis-a403066
+repository-code: https://github.com/saiarung27/oeis-a403066
+abstract: >-
+  AI-assisted independent proof and Lean verification of the empirical
+  recurrence in OEIS A403066 for hexagonal sites in the 6H ABCACB
+  diamond-type network. Includes an explicit formula, the precise starting
+  index and reproducible enumeration checks. Priority remains uncleared.
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Gunuganti
+      given-names: Sai Arun
+  title: Coordination shells in the 6H diamond-type net (OEIS A403066)
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25194452
+  url: https://zenodo.org/records/25194452
