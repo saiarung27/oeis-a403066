@@ -1,0 +1,51 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Crystal.Geometry
+Checking Crystal.Counting
+Checking Crystal.Shell
+Checking Crystal.Formula
+Checking Crystal.Network
+Checking Crystal.HexSites
+def Crystal.letter : ℤ → ℤ :=
+fun k => if k % 6 = 0 ∨ k % 6 = 3 then 0 else if k % 6 = 1 ∨ k % 6 = 5 then 1 else 2
+def Crystal.bond : Crystal.Site → Crystal.Site → Prop :=
+fun p q => (q.1 = p.1 + 1 ∨ q.1 = p.1 - 1) ∧ Crystal.rawMove (Crystal.slip p.1 q.1) p.2.1 p.2.2 q.2.1 q.2.2
+def Crystal.path : Crystal.Site → ℕ → Crystal.Site → Prop :=
+fun root x x_1 =>
+  Nat.brecOn (motive := fun x => Crystal.Site → Prop) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → Crystal.Site → Nat.below (motive := fun x => Crystal.Site → Prop) x → Prop) x,
+          x_2 with
+        | 0, p => fun x => p = root
+        | n.succ, p => fun x => ∃ q, x.1 q ∧ Crystal.bond q p)
+        f)
+    x_1
+def Crystal.distanceIs : Crystal.Site → ℕ → Crystal.Site → Prop :=
+fun root n p => Crystal.path root n p ∧ ∀ m < n, ¬Crystal.path root m p
+def Crystal.Counts : Crystal.Site → (ℕ → ℤ) → Prop :=
+fun r f => ∀ (n : ℕ), ∃ t, (∀ (p : Crystal.Site), p ∈ t ↔ Crystal.distanceIs r n p) ∧ ↑t.card = f n
+Crystal.origin_hex : Crystal.isHex Crystal.O
+Crystal.A403066 (r : Crystal.Site) (hr : Crystal.isHex r) :
+  (∃ f, Crystal.Counts r f) ∧
+    ∀ (f : ℕ → ℤ),
+      Crystal.Counts r f →
+        f 0 = 1 ∧
+          (∀ (n : ℕ), 0 < n → 8 * f n = 21 * ↑n ^ 2 + Crystal.correction ↑n) ∧
+            (∀ (n : ℕ), 15 ≤ n → f n = 2 * f (n - 1) - f (n - 2) + f (n - 12) - 2 * f (n - 13) + f (n - 14)) ∧
+              f 14 ≠ 2 * f 13 - f 12 + f 2 - 2 * f 1 + f 0
+'Crystal.origin_hex' does not depend on any axioms
+'Crystal.A403066' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay: Crystal.Geometry / 100 declarations
+Kernel replay: Crystal.Counting / 48 declarations
+Kernel replay: Crystal.Shell / 55 declarations
+Kernel replay: Crystal.Formula / 29 declarations
+Kernel replay: Crystal.Network / 60 declarations
+Kernel replay: Crystal.HexSites / 43 declarations
+Kernel replay: Crystal / 2 declarations
+Kernel replay complete.
+3C, 2H and 4H calibration passed. Shell 7: 124 130 130
+Negative controls: both non-hexagonal roots detected.
+Seventh shell (height, count): [(-7, 18), (-5, 15), (-3, 18), (-1, 21), (1, 18), (3, 15), (5, 12), (7, 10)]
+All 51 published terms matched. BFS 0..100 matched formula (888,195 sites).
+Alternate hexagonal sites matched through 30, including a translated site.
+Recurrence: n=14 rejected (516 vs 515). All 86 indices 15..100 passed.
+Formula only, no BFS: shell 1,000,000 = 2,625,000,000,000
