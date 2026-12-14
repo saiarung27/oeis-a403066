@@ -2,11 +2,13 @@
 
 December 14, 2026 · AI-assisted verification and revision record
 
-The user supplied a review produced with Claude. It reports a successful fresh build with Lean 4.19.0 and pinned mathlib, rejection of two deliberately changed proofs, a separate geometric count through distance 60, and Python enumeration through distance 200. The reviewer's build logs and geometric-search source are not part of this repository. Those reported checks should be distinguished from the reproducible checks provided here. This is an additional AI-assisted review. No independent human peer review is claimed.
+I used Claude asan additional AI-assisted reviewer. Its review reported a separate build, mutation tests and geometric verification. I have not independently reproduced every reported test.
+
+Claude reported a successful build with Lean 4.19.0 and pinned mathlib, rejection of two deliberately altered proofs, a geometric count through distance 60, and Python enumeration through distance 200. The repository does not include Claude’s build logs or geometric search code. I make no claim of independent human peer review.
 
 ## Changes made after checking the findings
 
-- The repository became public with the user's authorization. The README and hand proof now describe it as a public note for review. The earlier private wording was stale.
+- I authorized publication of the repository. The README and hand proof now describe it as a public note for review. The earlier private wording was stale.
 - The old 4H calibration started at the cubic A site of ABAC and checked eight hard-coded values. The replacement starts at the hexagonal B site `(k, side, X, Y) = (1, 0, 1, 1)` and compares all 52 displayed values of [OEIS A403005](https://oeis.org/A403005). The expected values are stored in [a sourced fixture](../audit/data/A403005.txt). The test checks the site's neighboring letters and explicitly rejects substituting the cubic A site. This changes the Python calibration and leaves all Lean files unchanged.
 - The README and proof cite Nakamura, Sakamoto, Mase and Nakagawa, [*Coordination sequences of crystals are of quasi-polynomial type*](https://doi.org/10.1107/S2053273320016769), Acta Crystallographica A 77 (2021), 138–148. Theorems 1.1 and 2.2 establish the general eventual behavior. This note derives the specific formula, twelve-step jump and exact recurrence range. These descriptions do not assert priority for the specific result.
 - A [GitHub Actions workflow](../.github/workflows/verify.yml) installs the specified Lean toolchain, fetches pinned dependencies, runs the existing fresh-compilation and kernel-replay audit, and executes the corrected Python checks. The [Actions page](https://github.com/saiarung27/oeis-a403066/actions/workflows/verify.yml) provides the actual outcome.
