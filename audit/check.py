@@ -2,6 +2,7 @@
 """Independent finite checks. No third-party modules. Run from the project root."""
 from collections import Counter
 from argparse import ArgumentParser
+from pathlib import Path
 
 # Numeric reference data only. James Baker, OEIS A403066, rev. 5.
 # https://oeis.org/A403066 (2026-12-13). No reference term drives the search.
@@ -14,6 +15,15 @@ REFERENCE = [
     6564,
 ]
 WORD = 'ABCACB'
+
+
+def reference_4h():
+    """Read independently published values. The audit runs without network access."""
+    rows = [tuple(map(int, line.split()))
+            for line in (Path(__file__).parent / 'data' / 'A403005.txt').read_text().splitlines()
+            if line.strip() and not line.startswith('#')]
+    ensure(len(rows) == 52 and [n for n, _ in rows] == list(range(52)), '4H fixture indices')
+    return [value for _, value in rows]
 
 
 def ensure(test, detail):
@@ -78,8 +88,18 @@ def main(r):
     ensure(diamond == [1] + [(5*n*n+4-(n%2))//2 for n in range(1,31)], '3C')
     wurtzite = sizes('AB', origin, 14)
     ensure(wurtzite == [1,4,12,25,44,67,96,130,170,214,264,319,380,445,516], '2H')
-    four = sizes('ABAC', origin, 24)
-    ensure(four[:8] == [1,4,12,25,44,67,96,130], ('4H',four[:8]))
+    # ABAC has cubic A sites and hexagonal B/C sites. Match Baker's B-site root.
+    four_word, four_root = 'ABAC', (1, 0, 1, 1)
+    k, _, x, y = four_root
+    ensure(four_word[k-1] == four_word[(k+1) % len(four_word)], '4H root is not hexagonal')
+    ensure(x % 3 == y % 3 == 'ABC'.index(four_word[k]), '4H root coordinates')
+    four_reference = reference_4h()
+    four = sizes(four_word, four_root, len(four_reference)-1)
+    ensure(four == four_reference, ('4H A403005',four))
+    four_cubic = sizes(four_word, origin, len(four_reference)-1)
+    ensure(four_cubic != four_reference and four_cubic[3] != four_reference[3],
+           '4H cubic-site substitution went undetected')
+    print('4H hexagonal B site matched all 52 A403005 terms. Cubic A-site substitution rejected.')
     print('3C, 2H and 4H calibration passed. Shell 7:',diamond[7],wurtzite[7],four[7])
     for word, start in [('ABCACB',(1,0,1,1)), ('ABCACB',(2,1,2,2))]:
         alt = sizes(word,start,14)

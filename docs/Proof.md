@@ -2,7 +2,7 @@
 
 **An independent proof of the recurrence in OEIS A403066**
 
-Research note · December 13, 2026 · Private draft for human review
+Research note · December 13, 2026 · Revised December 14, 2026 · Public note for review
 
 ## 1. Result and graph
 
@@ -114,4 +114,6 @@ $$
 
 maps the origin to this root. The new bilayer number is $k_0+(-1)^{u_0}\lfloor h/2\rfloor$. Since $w(-k)=w(k)$ and $w(k+3)=3-w(k)$, the lifted letter becomes $S(h)$ or $3-S(h)$, respectively for $\sigma=1$ or $-1$. Thus every difference $d$ is multiplied by $\sigma$, precisely as are the planar displacements. The residues are preserved in the new planes because $X_0,Y_0$ are multiples of 3. The map and its inverse preserve bonds, so all these roots have the same shortest-distance counts. This completes the proof.
 
-**Provenance and scope.** James Baker, [OEIS A403066, revision 5](https://oeis.org/history?seq=A403066), is the source of the graph and empirical recurrence. A related geometric counting technique appears in [Conway and Sloane, section 4](https://neilsloane.com/doc/Me220.pdf#page=19) for Barlow contact graphs. The argument above is self-contained. This AI-assisted draft includes a Lean 4 verification in `Crystal.A403066`. No priority claim is made. The full [1991 O’Keeffe paper](https://doi.org/10.1021/cm00014a025) was unavailable for comparison. This result concerns the infinite ideal graph, without physical surfaces, defects or material-property predictions.
+**Established theory.** Nakamura, Sakamoto, Mase and Nakagawa, [*Coordination sequences of crystals are of quasi-polynomial type*](https://doi.org/10.1107/S2053273320016769), Acta Crystallographica A **77** (2021), 138–148, Theorems 1.1 and 2.2, prove eventual quasi-polynomial behavior and rational generating functions for periodic crystal graphs. Our calculation gives the explicit formula, the twelve-step increment and its exact validity range for this particular graph. We make no claim that the existence of an eventual recurrence is new.
+
+**Provenance and scope.** James Baker, [OEIS A403066, revision 5](https://oeis.org/history?seq=A403066), is the source of the graph and empirical recurrence. A related geometric counting technique appears in [Conway and Sloane, section 4](https://neilsloane.com/doc/Me220.pdf#page=19) for Barlow contact graphs. The argument above is self-contained. This AI-assisted note includes a Lean 4 verification in `Crystal.A403066`. No priority claim is made. The full [1991 O’Keeffe paper](https://doi.org/10.1021/cm00014a025) was unavailable for comparison. This result concerns the infinite ideal graph, without physical surfaces, defects or material-property predictions.

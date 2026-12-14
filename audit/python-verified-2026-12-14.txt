@@ -1,0 +1,8 @@
+4H hexagonal B site matched all 52 A403005 terms. Cubic A-site substitution rejected.
+3C, 2H and 4H calibration passed. Shell 7: 124 130 130
+Negative controls: both non-hexagonal roots detected.
+Seventh shell (height, count): [(-7, 18), (-5, 15), (-3, 18), (-1, 21), (1, 18), (3, 15), (5, 12), (7, 10)]
+All 51 published terms matched. BFS 0..100 matched formula (888,195 sites).
+Alternate hexagonal sites matched through 30, including a translated site.
+Recurrence: n=14 rejected (516 vs 515). All 86 indices 15..100 passed.
+Formula only, no BFS: shell 1,000,000 = 2,625,000,000,000

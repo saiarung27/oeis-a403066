@@ -4,6 +4,8 @@
 
 Pick an atom in a hexagonal layer of the ideal ABCACB stack. Count each atom once, according to the fewest bonds needed to reach it. The answer seven bonds away is **127**. The proof below explains the pattern for every distance and why the empirical recurrence starts at 15.
 
+[![Verify proof](https://github.com/saiarung27/oeis-a403066/actions/workflows/verify.yml/badge.svg)](https://github.com/saiarung27/oeis-a403066/actions/workflows/verify.yml)
+
 [Read the hand proof](docs/Proof.md) · [Check the formal statement](Crystal/HexSites.lean) · [Inspect the run log](audit/verified.txt)
 
 ## Why the distinction matters
@@ -58,7 +60,7 @@ To independently count actual sites by breadth-first search, run
 python3 audit/check.py
 ```
 
-[The check](audit/check.py) starts with the letters and bond directions. It uses no closed formula to generate neighbors. It compares 51 published values, checks every shell from 0 to 100, tests four other hexagonal roots through distance 30 and detects two non-hexagonal substitutions. It also tests 3C, 2H and 4H controls and the index-14 failure. The 4H control starts at an A site of ABAC. Counts at a different type of site can differ. Finite tests check the implementation. The all-distance claim rests on the proof.
+[The check](audit/check.py) starts with the letters and bond directions. It uses no closed formula to generate neighbors. It compares 51 published values, checks every shell from 0 to 100, tests four other hexagonal roots through distance 30 and detects two non-hexagonal substitutions. It also tests 3C, 2H and 4H controls and the index-14 failure. The 4H control starts at a hexagonal B site of ABAC and compares all 52 published terms of [A403005](https://oeis.org/A403005) against an offline [data snapshot](audit/data/A403005.txt). A cubic A-site substitution is explicitly rejected. Finite tests check the implementation. The all-distance claim rests on the proof.
 
 ## Recheck the proof
 
@@ -71,7 +73,7 @@ lake env bash audit/verify.sh
 
 The [script](audit/verify.sh) freshly compiles all project modules in a temporary directory with warnings treated as errors. It checks the axiom list and runs a [kernel replay](audit/Replay.lean) of the 337 safe, non-partial project declarations against the imported dependencies. It then runs the independent Python checks. Replay uses the same Lean kernel. It is a second check of the proof objects, with no claim of independent human review.
 
-The [recorded local run](audit/verified.txt) used the pinned source archives and a local Lake package override for dependency locations. The project files and the verifier were unchanged. No hosted CI result is claimed. The target depends on the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. The origin is proved hexagonal without axioms.
+The [original local run](audit/verified.txt), recorded before the December 14 calibration correction, used the pinned source archives and a local Lake package override for dependency locations. Its old 4H control used a cubic A site. That control is replaced in the current code. [GitHub Actions](https://github.com/saiarung27/oeis-a403066/actions/workflows/verify.yml) reruns the full verifier on pushes to main and pull requests, with the Lean toolchain and mathlib revision pinned. The badge reports the actual run status. The target depends on the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. The origin is proved hexagonal without axioms.
 
 | Where to inspect | Obligation |
 |---|---|
@@ -92,6 +94,12 @@ python3 docs/render_proof.py Proof.pdf
 
 ## Attribution and remaining review
 
-This is an AI-assisted private research draft. James Baker supplied the sequence, program and empirical recurrence in [A403066](https://oeis.org/A403066) ([revision history](https://oeis.org/history?seq=A403066)). The present proof was developed independently. **Priority is uncleared.** Pages 333–335 of [O’Keeffe (1991)](https://doi.org/10.1021/cm00014a025) were unavailable for comparison. The [related 2H entry](https://oeis.org/A008264) cites that paper. A citation for another stacking does not establish what the paper says about 6H.
+This is a public AI-assisted research note offered for review. James Baker supplied the sequence, program and empirical recurrence in [A403066](https://oeis.org/A403066) ([revision history](https://oeis.org/history?seq=A403066)). The present proof was developed independently. **Priority is uncleared.** Pages 333–335 of [O’Keeffe (1991)](https://doi.org/10.1021/cm00014a025) were unavailable for comparison. The [related 2H entry](https://oeis.org/A008264) cites that paper. A citation for another stacking does not establish what the paper says about 6H.
 
-Before any public use, a human reviewer should compare the definition of `bond`, `isHex` and `distanceIs` with the OEIS model, reproduce the proof checks and verify the attribution. The [OEIS guidance on AI-assisted proofs](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) favors a minimal update preserving the existing observation with an accessible proof link and formal verification. A private repository cannot serve as a public reference. The submitter must understand the result and write any OEIS comment personally. No submission has been made.
+Human review should compare the definition of `bond`, `isHex` and `distanceIs` with the OEIS model, reproduce the proof checks and verify the attribution. The [OEIS guidance on AI-assisted proofs](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) favors a minimal update preserving the existing observation with an accessible proof link and formal verification. The submitter must understand the result and write any OEIS comment personally. No submission has been made.
+
+## Relation to established theory
+
+[Nakamura, Sakamoto, Mase and Nakagawa (2021)](https://doi.org/10.1107/S2053273320016769), *Coordination sequences of crystals are of quasi-polynomial type*, Acta Crystallographica A **77**, 138–148, Theorems 1.1 and 2.2, establish eventual quasi-polynomial behavior and rational generating functions for periodic crystal graphs. This already guarantees an eventual recurrence. The work here supplies an explicit formula from distance 1, the particular twelve-step jump and the sharp starting index of 15, with a Lean verification. Priority for these specific results remains uncleared.
+
+The [review response](docs/Review.md) records the corrected calibration and the latest OEIS history check. A user-supplied Claude review reports a separate build, mutation checks and a geometric search. Those additional claims have not been reproduced here from the reviewer's source code.
