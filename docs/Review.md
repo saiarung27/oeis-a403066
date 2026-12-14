@@ -2,7 +2,7 @@
 
 December 14, 2026 · AI-assisted verification and revision record
 
-I used Claude asan additional AI-assisted reviewer. Its review reported a separate build, mutation tests and geometric verification. I have not independently reproduced every reported test.
+I used Claude as an additional AI-assisted reviewer. Its review reported a separate build, mutation tests and geometric verification. I have not independently reproduced every reported test.
 
 Claude reported a successful build with Lean 4.19.0 and pinned mathlib, rejection of two deliberately altered proofs, a geometric count through distance 60, and Python enumeration through distance 200. The repository does not include Claude’s build logs or geometric search code. I make no claim of independent human peer review.
 
