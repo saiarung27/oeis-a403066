@@ -107,3 +107,7 @@ Human review should compare the definition of `bond`, `isHex` and `distanceIs` w
 [Nakamura, Sakamoto, Mase and Nakagawa (2021)](https://doi.org/10.1107/S2053273320016769), *Coordination sequences of crystals are of quasi-polynomial type*, Acta Crystallographica A **77**, 138–148, Theorems 1.1 and 2.2, establish eventual quasi-polynomial behavior and rational generating functions for periodic crystal graphs. This already guarantees an eventual recurrence. The work here supplies an explicit formula from distance 1, the particular twelve-step jump and the sharp starting index of 15, with a Lean verification. Priority for these specific results remains uncleared.
 
 The [review response](docs/Review.md) records the corrected calibration and the latest OEIS history check. I used Claude as an additional AI-assisted reviewer. Its review reported a separate build, mutation tests and geometric verification. I have not independently reproduced every reported test.
+
+## License
+
+The text, diagrams, formal proofs and verification scripts in this repository are licensed under CC BY 4.0, the same license as the archived version on Zenodo. See [LICENSE](LICENSE). Third-party works and tools keep their own licenses.
