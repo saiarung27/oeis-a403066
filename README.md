@@ -1,6 +1,6 @@
 # Counting atoms in a 6H diamond-type network
 
-**Independent proof for review · [OEIS A403066](https://oeis.org/A403066) · Lean 4.19.0**
+**Independent proof for review · [OEIS A403066](https://oeis.org/A403066) · Lean 4.38.0-rc2**
 
 **Archived research note.** [Version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25194452), published December 14, 2026 under CC BY 4.0, contains the four-page proof, illustrated guide and the complete source at commit `885dd175dca0520fff5eeb1855d13e4cc3de3258`. It includes AI-assistance disclosure and makes no priority or peer-review claim. [Citation metadata](CITATION.cff) is provided for reuse.
 

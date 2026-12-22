@@ -137,7 +137,7 @@ theorem splitShell (n : ℕ) (hn : 0 < n) :
       rw [this]; norm_num
     · ring
   rw [show -l+1-1 = -l by ring, q,
-      show F (r-1) = (r-1)*(r-1+1) from if_pos (by omega),
+      show F (r-1) = (r-1)*(r-1+1) from ite_eq_left (by omega),
       show r-1-(-l+1)+1 = z-1 by omega, sub_add_cancel] at t
   have left : 4 * f (-l) = cap r := (ends hz).1
   have right : 4 * f r = cap l := (ends hz).2
