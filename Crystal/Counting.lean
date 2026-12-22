@@ -93,8 +93,8 @@ theorem area (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     · split <;> omega
     · omega
   have t := trapezoid (a+b+1) (-b) a (by omega)
-  have f : F (-b-1) = -(-b-1)*(-b-1+1) := if_neg (by omega)
-  rw [← e, f, show F a = a*(a+1) from if_pos ha] at t
+  have f : F (-b-1) = -(-b-1)*(-b-1+1) := ite_eq_right (by omega)
+  rw [← e, f, show F a = a*(a+1) from ite_eq_left ha] at t
   linarith
 
 def slice (n h : ℤ) := if h = n ∨ h = -n then region (A n h) (B n h)
@@ -103,7 +103,7 @@ def slice (n h : ℤ) := if h = n ∨ h = -n then region (A n h) (B n h)
 theorem exterior {n h : ℤ} (l : level n h) (u : h = n ∨ h = -n) :
     4 * size (slice n h) = 3*(n - D h)^2 + 6*(n - D h) + 4 - (S h)^2 := by
   obtain ⟨a,b,p,q⟩ := allowances l
-  rw [slice, if_pos u, area _ _ a b,p,q]
+  rw [slice, ite_eq_left u, area _ _ a b,p,q]
 
 theorem interior {n h : ℤ} (l : level n h) (u : ¬(h = n ∨ h = -n)) :
     size (slice n h) = 3*(n - D h) := by
@@ -118,7 +118,7 @@ theorem interior {n h : ℤ} (l : level n h) (u : ¬(h = n ∨ h = -n)) :
     omega
   have e : size (slice n h) + size (region (A n h - 1) (B n h - 1)) =
       size (region (A n h) (B n h)) := by
-    rw [slice, if_neg u]
+    rw [slice, ite_eq_right u]
     unfold size
     rw [← Nat.cast_add, card_sdiff_add_card_eq_card sub]
   rw [← p]

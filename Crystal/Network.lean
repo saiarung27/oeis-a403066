@@ -113,10 +113,10 @@ theorem raw_spec (n : ℕ) (p : Site) : p ∈ rawShell n ↔ distanceIs O n p :=
   constructor
   · rintro ⟨⟨h,x,y⟩,m,rfl⟩
     rw [shell_spec] at m
-    simpa only [distanceIs,paths] using (show shortest n h x y from m)
+    simpa only [distanceIs,paths,shortest] using (show shortest n h x y from m)
   · intro t
     obtain ⟨⟨h,x,y⟩,rfl⟩ := path_lift _ t.1
-    exact ⟨_,by rw [shell_spec]; simpa only [distanceIs,paths] using t,rfl⟩
+    exact ⟨_,by rw [shell_spec]; simpa only [distanceIs,paths,shortest] using t,rfl⟩
 
 theorem raw_size (n : ℕ) : size (rawShell n) = a n := by
   unfold a size rawShell
